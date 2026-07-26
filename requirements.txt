@@ -1,0 +1,19 @@
+# Browser automation
+playwright
+
+# HTML parsing & Markdown conversion
+beautifulsoup4
+markdownify
+lxml
+
+# Data validation
+pydantic
+
+# Utilities
+aiofiles
+
+# Backend API
+fastapi
+uvicorn
+python-dotenv
+
