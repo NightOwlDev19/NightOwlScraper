@@ -4,6 +4,8 @@ A headless web scraper built with **Playwright**, **FastAPI**, and **Next.js**.
 It crawls any URL with a real Chromium browser and exports the page as a screenshot, PDF, Markdown, or MHTML archive — all stored locally.
 
 ---
+![NightOwl Scraper Screenshot](Screenshot.png)
+
 
 ## Features
 

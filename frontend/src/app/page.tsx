@@ -34,7 +34,7 @@ export default function ScraperDashboard() {
 
   // Form State
   const [url, setUrl] = useState("");
-  const [formats, setFormats] = useState<string[]>(["image", "md"]);
+  const [formats, setFormats] = useState<string[]>(["image", "pdf", "mhtml", "md"]);
   const [fullPage, setFullPage] = useState(true);
   const [javascriptEnabled, setJavascriptEnabled] = useState(true);
   const [viewportWidth, setViewportWidth] = useState(1280);
@@ -47,7 +47,7 @@ export default function ScraperDashboard() {
   const [userAgent, setUserAgent] = useState("");
   const [timeoutMs, setTimeoutMs] = useState(30000);
   const [livePreview, setLivePreview] = useState(true);
-  const [interactive, setInteractive] = useState(false);
+  const [interactive, setInteractive] = useState(true);
 
   // Live browser panel state
   const [activeJobId, setActiveJobId] = useState<string | null>(null);
@@ -97,7 +97,6 @@ export default function ScraperDashboard() {
         throw new Error("Failed to load defaults");
       })
       .then((defaults) => {
-        if (defaults.formats) setFormats(defaults.formats);
         if (defaults.full_page !== undefined) setFullPage(defaults.full_page);
         if (defaults.javascript_enabled !== undefined) setJavascriptEnabled(defaults.javascript_enabled);
         if (defaults.viewport_width) setViewportWidth(defaults.viewport_width);
@@ -105,7 +104,6 @@ export default function ScraperDashboard() {
         if (defaults.wait_until) setWaitUntil(defaults.wait_until);
         if (defaults.extra_wait_ms !== undefined) setExtraWaitMs(defaults.extra_wait_ms);
         if (defaults.timeout_ms !== undefined) setTimeoutMs(defaults.timeout_ms);
-        if (defaults.interactive !== undefined) setInteractive(defaults.interactive);
         if (defaults.page_size) setPageSize(defaults.page_size);
         if (defaults.pdf_print_background !== undefined) setPdfPrintBackground(defaults.pdf_print_background);
         if (defaults.image_format) setImageFormat(defaults.image_format);
